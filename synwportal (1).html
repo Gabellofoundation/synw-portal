@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYNW – Therapist Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1a2b3c;--navy-mid:#2c4258;--teal:#2a7f6f;--teal-light:#4aab97;
+  --teal-pale:#e6f4f1;--amber:#c07b3a;--amber-light:#f5e6d3;
+  --cream:#f8f6f1;--white:#ffffff;--border:#dde4e0;--muted:#718080;
+  --ink:#1a2b2b;--danger:#b84040;--danger-light:#fdeaea;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+.shell{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:256px;flex-shrink:0;background:var(--navy);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar-logo{padding:22px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.sidebar-logo h1{font-family:'Lora',serif;font-size:1.05rem;color:#fff;line-height:1.35;}
+.sidebar-logo span{color:var(--teal-light);font-style:italic;}
+.sidebar-logo p{font-size:0.67rem;color:rgba(255,255,255,0.32);margin-top:4px;letter-spacing:0.07em;text-transform:uppercase;}
+.sidebar-nav{padding:12px 0;flex:1;}
+.nav-label{font-size:0.62rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.26);padding:0 16px 5px;margin-top:10px;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;transition:background 0.15s;border-left:3px solid transparent;color:rgba(255,255,255,0.52);font-size:0.82rem;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.9);}
+.nav-item.active{background:rgba(42,127,111,0.2);border-left-color:var(--teal-light);color:#fff;font-weight:500;}
+.week-dot{width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:600;flex-shrink:0;font-family:'IBM Plex Mono',monospace;}
+.nav-item.active .week-dot{background:var(--teal);color:#fff;}
+.nav-item.nav-special .week-dot{background:rgba(192,123,58,0.3);color:#f0c898;}
+.nav-item.nav-special.active .week-dot{background:var(--amber);color:#fff;}
+.nav-measure-tag{margin-left:auto;font-size:0.57rem;font-weight:600;background:rgba(192,123,58,0.28);color:#f0c898;padding:2px 5px;border-radius:4px;white-space:nowrap;}
+.sidebar-footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,0.08);font-size:0.67rem;color:rgba(255,255,255,0.2);line-height:1.5;}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 30px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.topbar-week{font-family:'Lora',serif;font-size:1rem;color:var(--navy);}
+.topbar-focus{font-size:0.76rem;color:var(--muted);background:var(--teal-pale);padding:3px 10px;border-radius:20px;}
+.topbar-right{display:flex;gap:8px;}
+.btn{padding:6px 13px;border-radius:var(--r);border:none;font-family:'IBM Plex Sans',sans-serif;font-size:0.78rem;font-weight:500;cursor:pointer;transition:all 0.15s;}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--muted);}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);}
+.btn-teal{background:var(--teal);color:#fff;}
+.btn-teal:hover{background:#236659;}
+
+.content{padding:30px;max-width:860px;}
+
+/* SESSION HEADER */
+.session-header-card{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);border-radius:14px;padding:24px 28px;margin-bottom:22px;color:#fff;position:relative;overflow:hidden;}
+.session-header-card::after{content:'';position:absolute;right:-30px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(42,127,111,0.12);}
+.session-header-card.amber-header{background:linear-gradient(135deg,#3a2010 0%,#6b3a1a 100%);}
+.session-header-card.amber-header::after{background:rgba(192,123,58,0.15);}
+.shc-week-num{font-family:'IBM Plex Mono',monospace;font-size:0.67rem;letter-spacing:0.12em;color:var(--teal-light);text-transform:uppercase;margin-bottom:5px;}
+.amber-header .shc-week-num{color:#f0c898;}
+.shc-title{font-family:'Lora',serif;font-size:1.45rem;line-height:1.3;}
+.shc-subtitle{font-size:0.81rem;color:rgba(255,255,255,0.5);margin-top:5px;}
+.shc-aim{background:rgba(42,127,111,0.22);border:1px solid rgba(74,171,151,0.28);border-radius:8px;padding:9px 13px;font-size:0.8rem;color:rgba(255,255,255,0.82);line-height:1.5;margin-top:13px;}
+.amber-header .shc-aim{background:rgba(192,123,58,0.2);border-color:rgba(192,123,58,0.3);}
+.shc-aim strong{color:var(--teal-light);}
+.amber-header .shc-aim strong{color:#f0c898;}
+.shc-measures{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap;}
+.measure-badge{background:rgba(192,123,58,0.2);border:1px solid rgba(192,123,58,0.38);color:#f0c898;padding:3px 9px;border-radius:6px;font-size:0.69rem;font-weight:600;}
+
+/* SECTION BLOCKS */
+.section-block{background:var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;}
+.section-block-header{display:flex;align-items:center;gap:11px;padding:13px 17px;cursor:pointer;user-select:none;transition:background 0.15s;}
+.section-block-header:hover{background:#fafaf8;}
+.sbh-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0;}
+.icon-welcome{background:#e8f0ec}.icon-data{background:var(--amber-light)}.icon-homework{background:#eef0fb}
+.icon-skill{background:var(--teal-pale)}.icon-practice{background:#fef3e8}.icon-assign{background:#f0eefb}
+.icon-close-session{background:#e8f0ec}.icon-safety{background:var(--danger-light)}.icon-intake{background:#f0eaff}
+.icon-tx{background:#e8f5e8}.icon-discharge{background:#e8f0f8}
+.sbh-info{flex:1;}
+.sbh-title{font-size:0.88rem;font-weight:600;color:var(--ink);}
+.sbh-meta{font-size:0.72rem;color:var(--muted);margin-top:1px;}
+.sbh-time{font-size:0.69rem;color:var(--muted);background:var(--cream);border:1px solid var(--border);padding:2px 7px;border-radius:5px;font-family:'IBM Plex Mono',monospace;white-space:nowrap;}
+.sbh-chevron{color:var(--muted);font-size:0.74rem;margin-left:6px;transition:transform 0.2s;}
+.section-block-header.open .sbh-chevron{transform:rotate(180deg);}
+.section-body{display:none;padding:0 17px 17px;border-top:1px solid var(--border);}
+.section-body.open{display:block;}
+.section-body p{font-size:0.86rem;line-height:1.7;color:var(--ink);margin-bottom:10px;}
+.section-body h4{font-family:'Lora',serif;font-size:0.92rem;color:var(--teal);margin:15px 0 7px;}
+.section-body ul,.section-body ol{padding-left:17px;margin-bottom:10px;}
+.section-body li{font-size:0.85rem;line-height:1.7;color:var(--ink);margin-bottom:3px;}
+.script-box{background:var(--teal-pale);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 13px;margin:10px 0;font-size:0.83rem;color:#1a4a40;font-style:italic;line-height:1.65;font-family:'Lora',serif;}
+.alert-box{background:var(--danger-light);border-left:3px solid var(--danger);border-radius:0 8px 8px 0;padding:10px 13px;margin:10px 0;font-size:0.83rem;color:var(--danger);line-height:1.6;}
+.alert-box strong{display:block;margin-bottom:3px;font-size:0.75rem;letter-spacing:0.04em;text-transform:uppercase;}
+.tip-box{background:var(--amber-light);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 13px;margin:10px 0;font-size:0.83rem;color:#6b4020;line-height:1.6;}
+.tip-box strong{display:block;margin-bottom:3px;font-size:0.75rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--amber);}
+.decision-grid{display:flex;flex-direction:column;gap:7px;margin:10px 0;}
+.decision-row{display:flex;gap:9px;align-items:flex-start;background:#fafaf8;border:1px solid var(--border);border-radius:7px;padding:9px 12px;}
+.decision-icon{font-size:0.94rem;flex-shrink:0;margin-top:1px;}
+.decision-text{font-size:0.82rem;line-height:1.5;}
+.decision-text strong{color:var(--teal);}
+.checklist{display:flex;flex-direction:column;gap:5px;margin:9px 0;}
+.check-item{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;background:#fafaf8;border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:background 0.15s;font-size:0.83rem;line-height:1.5;}
+.check-item:hover{background:var(--teal-pale);}
+.check-item input[type=checkbox]{margin-top:2px;accent-color:var(--teal);flex-shrink:0;width:14px;height:14px;cursor:pointer;}
+.check-item label{cursor:pointer;color:var(--ink);}
+.check-item.checked label{text-decoration:line-through;color:var(--muted);}
+
+/* FORM FIELDS */
+.form-section-title{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.09em;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:6px;margin:18px 0 12px;}
+.form-row{display:flex;gap:12px;margin-bottom:13px;flex-wrap:wrap;}
+.form-group{flex:1;min-width:160px;}
+.form-group.full{flex:100%;min-width:100%;}
+.form-group.w2{flex:2;}
+.form-group label{display:block;font-size:0.71rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:4px;}
+.req{color:var(--danger);margin-left:2px;}
+.form-group input[type=text],.form-group input[type=date],.form-group input[type=number],.form-group select,.form-group textarea{
+  width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:8px;
+  padding:8px 11px;font-family:'IBM Plex Sans',sans-serif;font-size:0.84rem;color:var(--ink);
+  transition:border-color 0.15s;line-height:1.5;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--teal);background:var(--white);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#b8c4c0;}
+.form-group textarea{resize:vertical;min-height:80px;}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23718080' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;}
+.form-hint{font-size:0.72rem;color:var(--muted);margin-top:3px;font-style:italic;}
+
+/* Radio/checkbox groups */
+.radio-group,.checkbox-group{display:flex;flex-direction:column;gap:5px;margin-top:4px;}
+.radio-opt,.checkbox-opt{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fafaf8;border:1.5px solid var(--border);border-radius:7px;cursor:pointer;font-size:0.83rem;transition:all 0.15s;}
+.radio-opt:hover,.checkbox-opt:hover{border-color:var(--teal-light);background:var(--teal-pale);}
+.radio-opt.selected,.checkbox-opt.selected{border-color:var(--teal);background:var(--teal-pale);}
+.radio-opt input,.checkbox-opt input{accent-color:var(--teal);width:13px;height:13px;flex-shrink:0;}
+
+/* Medication table */
+.med-table{width:100%;border-collapse:collapse;margin:8px 0;}
+.med-table th{background:var(--navy);color:#fff;font-size:0.72rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:8px 10px;text-align:left;}
+.med-table td{padding:6px 8px;border-bottom:1px solid var(--border);}
+.med-table td input{width:100%;background:transparent;border:none;font-family:'IBM Plex Sans',sans-serif;font-size:0.83rem;color:var(--ink);padding:2px 4px;}
+.med-table td input:focus{outline:none;background:var(--teal-pale);border-radius:4px;}
+.med-table tr:last-child td{border-bottom:none;}
+.add-row-btn{background:var(--teal-pale);border:1px dashed var(--teal-light);color:var(--teal);border-radius:6px;padding:6px 14px;font-size:0.78rem;font-weight:500;cursor:pointer;margin-top:6px;font-family:'IBM Plex Sans',sans-serif;transition:background 0.15s;}
+.add-row-btn:hover{background:var(--teal-pale);border-style:solid;}
+
+/* Goal rows */
+.goal-block{background:#fafaf8;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+.goal-block .goal-num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+
+
+/* SUBMIT BUTTON */
+.submit-bar{background:var(--navy);padding:20px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:3px solid var(--teal);}
+.submit-bar-text{color:rgba(255,255,255,0.7);font-size:0.82rem;line-height:1.5;}
+.submit-bar-text strong{color:#fff;}
+.submit-btn{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#fff;border:none;padding:14px 28px;border-radius:10px;font-family:'IBM Plex Sans',sans-serif;font-size:0.95rem;font-weight:600;cursor:pointer;transition:background 0.15s,transform 0.15s;white-space:nowrap;}
+.submit-btn:hover{background:#a0632a;transform:translateY(-1px);}
+.submit-confirm{display:none;background:#e6f4f1;border:2px solid var(--teal);border-radius:10px;padding:16px 20px;margin-top:12px;font-size:0.88rem;color:var(--teal);line-height:1.6;}
+.submit-confirm strong{display:block;font-size:1rem;margin-bottom:4px;}
+
+/* SOAP CTA */
+.soap-cta{background:var(--white);border:2px solid var(--teal);border-radius:14px;margin-top:22px;overflow:hidden;}
+.soap-cta-inner{padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;}
+.soap-cta-text h3{font-family:'Lora',serif;font-size:1.1rem;color:var(--navy);margin-bottom:5px;}
+.soap-cta-text p{font-size:0.83rem;color:var(--muted);line-height:1.6;max-width:420px;}
+.soap-cta-text p strong{color:var(--ink);}
+.soap-open-btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;text-decoration:none;padding:13px 24px;border-radius:10px;font-family:'IBM Plex Sans',sans-serif;font-size:0.92rem;font-weight:600;white-space:nowrap;transition:background 0.15s,transform 0.15s;flex-shrink:0;}
+.soap-open-btn:hover{background:#236659;transform:translateY(-1px);}
+.soap-reminder{background:var(--amber-light);border-top:1px solid #f0d4b0;padding:11px 28px;}
+.reminder-dots{display:flex;gap:18px;flex-wrap:wrap;}
+.reminder-dot{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:#7a4a20;}
+.reminder-dot::before{content:'•';color:var(--amber);font-size:1rem;}
+
+/* Due badge */
+.due-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(192,123,58,0.15);border:1px solid rgba(192,123,58,0.3);color:var(--amber);border-radius:6px;padding:3px 8px;font-size:0.7rem;font-weight:600;margin-bottom:12px;}
+
+@media print{.sidebar,.topbar{display:none;}.content{padding:16px;max-width:100%;}.section-body{display:block!important;}}
+@media(max-width:680px){.sidebar{display:none;}.content{padding:18px;}.topbar{padding:0 18px;}.soap-cta-inner{flex-direction:column;}}
+</style>
+</head>
+<body>
+<div style="width:100%;background:linear-gradient(135deg,#3a2010,#6b3a1a);padding:18px 30px;display:flex;align-items:center;justify-content:space-between;"><div style="font-family:'Lora',serif;color:#fff;font-size:1.1rem;letter-spacing:0.02em;">The GA Bello Foundation <span style="font-style:italic;color:#f0c898;">for Wellness</span></div><div style="font-size:0.72rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">SYNW · Therapist Portal</div></div>
+<div class="shell">
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h1>See You <span>Next Week</span></h1>
+    <p>Therapist Manual · CBT</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Intake</div>
+    <div class="nav-item nav-special active" onclick="showPage('intake',this)"><div class="week-dot">📋</div>Psychosocial Assessment</div>
+    <div class="nav-item nav-special" onclick="showPage('txplan',this)"><div class="week-dot">🎯</div>Treatment Plan<span class="nav-measure-tag">due wk 2</span></div>
+    <div class="nav-label" style="margin-top:10px">Program Weeks</div>
+    <div class="nav-item" onclick="showPage('w1',this)"><div class="week-dot">1</div>Orientation &amp; BA<span class="nav-measure-tag">3 measures</span></div>
+    <div class="nav-item" onclick="showPage('w2',this)"><div class="week-dot">2</div>Automatic Thoughts</div>
+    <div class="nav-item" onclick="showPage('w3',this)"><div class="week-dot">3</div>Restructuring<span class="nav-measure-tag">2 measures</span></div>
+    <div class="nav-item" onclick="showPage('w4',this)"><div class="week-dot">4</div>Problem-Solving</div>
+    <div class="nav-item" onclick="showPage('w5',this)"><div class="week-dot">5</div>Anxiety Tools</div>
+    <div class="nav-item" onclick="showPage('w6',this)"><div class="week-dot">6</div>Outcomes &amp; Discharge<span class="nav-measure-tag">3 measures</span></div>
+    <div class="nav-label" style="margin-top:10px">Reference</div>
+    <div class="nav-item" onclick="showPage('toolbox',this)"><div class="week-dot">🧰</div>CBT Toolbox</div>
+    <div class="nav-item" onclick="showPage('language',this)"><div class="week-dot">💬</div>Language Bank</div>
+    <div class="nav-label" style="margin-top:10px">Clinical Forms</div>
+    <div class="nav-item nav-special" onclick="showPage('safety',this)"><div class="week-dot">🆘</div>Safety Plan</div>
+    <div class="nav-item nav-special" onclick="showPage('resources',this)"><div class="week-dot">📎</div>Forms &amp; Resources</div>
+  </nav>
+  <div class="sidebar-footer">The GA Bello Foundation for Wellness<br>Telehealth / Doxy.me · v Jan 2026</div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-week" id="topbarWeek">Psychosocial Assessment</div>
+      <div class="topbar-focus" id="topbarFocus">Complete at intake session</div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+    </div>
+  </div>
+  <div class="content" id="pageContent"></div>
+
+  <!-- SUBMIT BAR -->
+  <div class="submit-bar" id="submitBar" style="display:none">
+    <div class="submit-bar-text">
+      <strong>Session complete?</strong><br>
+      Click to email all your notes for this session to your supervisor.
+    </div>
+    <button class="submit-btn" onclick="submitSession()">✉️ Submit Session Notes</button>
+  </div>
+  <div class="submit-confirm" id="submitConfirm">
+    <strong>✅ Notes submitted!</strong>
+    Your session notes have been sent to <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2a4d4b484f4646454c455f444e4b5e4345446a4d474b434604494547">[email&#160;protected]</a></strong>. You can now close this tab or move to the next week.
+  </div>
+
+</div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScPIHsS9aPdrsLFgFMCmNlViaSSp_DuZOZ19pB7JxKK8zErIA/viewform";
+const openSections={};
+
+// ─────────────────────────────────────────────
+// PAGE DEFINITIONS
+// ─────────────────────────────────────────────
+const PAGES={
+
+intake:{
+  topbarWeek:"Psychosocial Assessment",
+  topbarFocus:"Complete at intake — before first SYNW session",
+  headerClass:"amber-header",
+  headerTag:"Intake",
+  title:"Psychosocial Assessment",
+  subtitle:"To be completed at the intake session",
+  aim:"Gather a comprehensive picture of the client's history, functioning, supports, and risks to inform the treatment plan.",
+  measures:[],
+  sections:[
+    {id:"demo",icon:"👤",iconClass:"icon-intake",title:"Client Information",time:"",meta:"Basic demographics",content:`
+      <div class="form-row">
+        <div class="form-group"><label>Client Initials <span class="req">*</span></label><input type="text" placeholder="e.g. J.D." maxlength="10"></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date"></div>
+        <div class="form-group"><label>Date of Assessment</label><input type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Therapist Name <span class="req">*</span></label><input type="text" placeholder="Full name"></div>
+        <div class="form-group"><label>Referral Source</label><input type="text" placeholder="e.g. self-referral, PCP, insurance"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Gender Identity</label><input type="text" placeholder="Client's stated gender identity"></div>
+        <div class="form-group"><label>Preferred Pronouns</label><input type="text" placeholder="e.g. she/her, they/them"></div>
+        <div class="form-group"><label>Primary Language</label><input type="text" placeholder=""></div>
+      </div>`},
+    {id:"presenting",icon:"🗣️",iconClass:"icon-intake",title:"Presenting Problem & History",time:"",meta:"Reason for seeking treatment",content:`
+      <div class="form-group full"><label>Presenting Problem <span class="req">*</span></label>
+        <textarea rows="4" placeholder="Describe the client's primary reason for seeking treatment in their own words. Include onset, duration, and frequency of symptoms..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Symptom Onset</label><input type="text" placeholder="e.g. 6 months ago, following job loss"></div>
+        <div class="form-group"><label>Symptom Frequency</label><input type="text" placeholder="e.g. daily, 3–4x per week"></div>
+      </div>
+      <div class="form-group full"><label>Impact on Functioning</label>
+        <textarea rows="3" placeholder="How are symptoms affecting work/school, relationships, daily activities, sleep, appetite..."></textarea></div>
+      <div class="form-group full"><label>Previous Treatment Attempts</label>
+        <textarea rows="2" placeholder="Prior therapy, hospitalizations, crisis services, what helped and what didn't..."></textarea></div>`},
+    {id:"mh",icon:"🧠",iconClass:"icon-intake",title:"Mental Health History",time:"",meta:"Psychiatric and psychological history",content:`
+      <div class="form-group full"><label>Previous Mental Health Diagnoses</label>
+        <textarea rows="2" placeholder="List any prior diagnoses, when diagnosed, and by whom..."></textarea></div>
+      <div class="form-group full"><label>Previous Psychiatric Medications</label>
+        <textarea rows="2" placeholder="Medications tried, dosages, response, reason for discontinuation..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Prior Hospitalizations</label><input type="text" placeholder="Dates, facilities, reasons"></div>
+        <div class="form-group"><label>Prior Outpatient Treatment</label><input type="text" placeholder="Therapist, modality, duration, outcome"></div>
+      </div>
+      <div class="form-group full"><label>Family Mental Health History</label>
+        <textarea rows="2" placeholder="Known mental health conditions in immediate or extended family..."></textarea></div>`},
+    {id:"medical",icon:"💊",iconClass:"icon-data",title:"Medical History & Current Medications",time:"",meta:"Physical health and all medications",content:`
+      <div class="form-group full"><label>Current Medical Conditions <span class="req">*</span></label>
+        <textarea rows="3" placeholder="List all current medical diagnoses, chronic conditions, recent illnesses, surgeries, or injuries..."></textarea></div>
+      <div class="form-section-title">Current Medications (include ALL medications, supplements, vitamins)</div>
+      <table class="med-table" id="medTable">
+        <thead><tr><th>Medication Name</th><th>Dose</th><th>Frequency</th><th>Prescribing Provider</th><th>Reason</th></tr></thead>
+        <tbody id="medBody">
+          <tr><td><input type="text" placeholder="e.g. Sertraline"></td><td><input type="text" placeholder="e.g. 50mg"></td><td><input type="text" placeholder="e.g. daily"></td><td><input type="text" placeholder="e.g. Dr. Smith"></td><td><input type="text" placeholder="e.g. depression"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+          <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn" onclick="addMedRow()">+ Add Medication</button>
+      <div class="form-row" style="margin-top:14px">
+        <div class="form-group"><label>Primary Care Provider</label><input type="text" placeholder="Name and practice"></div>
+        <div class="form-group"><label>Last Physical Exam</label><input type="text" placeholder="Approximate date"></div>
+      </div>
+      <div class="form-group full"><label>Allergies</label><input type="text" placeholder="Medications, environmental, food"></div>
+      <div class="form-group full"><label>Medical Conditions Relevant to Mental Health</label>
+        <textarea rows="2" placeholder="e.g. thyroid disorder, chronic pain, TBI, neurological conditions that may affect mood, cognition, or sleep..."></textarea></div>`},
+    {id:"substance",icon:"🍷",iconClass:"icon-intake",title:"Substance Use History",time:"",meta:"Alcohol, drugs, tobacco",content:`
+      <div class="form-section-title">Current Use</div>
+      <div class="form-row">
+        <div class="form-group"><label>Alcohol</label>
+          <div class="radio-group">
+            <div class="radio-opt" onclick="selectRadio(this,'alc')"><input type="radio" name="alc"><label>None</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'alc')"><input type="radio" name="alc"><label>Social / occasional</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'alc')"><input type="radio" name="alc"><label>Regular use</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'alc')"><input type="radio" name="alc"><label>Problematic / dependent</label></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Cannabis</label>
+          <div class="radio-group">
+            <div class="radio-opt" onclick="selectRadio(this,'cannabis')"><input type="radio" name="cannabis"><label>None</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'cannabis')"><input type="radio" name="cannabis"><label>Occasional</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'cannabis')"><input type="radio" name="cannabis"><label>Regular use</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'cannabis')"><input type="radio" name="cannabis"><label>Problematic</label></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Tobacco / Nicotine</label>
+          <div class="radio-group">
+            <div class="radio-opt" onclick="selectRadio(this,'tobacco')"><input type="radio" name="tobacco"><label>None</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'tobacco')"><input type="radio" name="tobacco"><label>Former user</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'tobacco')"><input type="radio" name="tobacco"><label>Current user</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group full"><label>Other Substances</label><input type="text" placeholder="Type, frequency, route of administration..."></div>
+      <div class="form-group full"><label>Substance Use History & Treatment</label>
+        <textarea rows="3" placeholder="History of problematic use, prior treatment (detox, rehab, AA/NA), periods of sobriety, triggers..."></textarea></div>`},
+    {id:"family",icon:"👨‍👩‍👧",iconClass:"icon-intake",title:"Family History",time:"",meta:"Family of origin and current family",content:`
+      <div class="form-group full"><label>Family of Origin</label>
+        <textarea rows="3" placeholder="Family structure growing up, key relationships with parents/caregivers/siblings, family dynamics, significant losses or separations..."></textarea></div>
+      <div class="form-group full"><label>Current Family / Household</label>
+        <textarea rows="2" placeholder="Who the client currently lives with, relationship quality, family roles and stressors..."></textarea></div>
+      <div class="form-group full"><label>Family History of Mental Health / Substance Use</label>
+        <textarea rows="2" placeholder="Known history in family members — diagnoses, hospitalizations, substance use, suicide..."></textarea></div>`},
+    {id:"social",icon:"🌍",iconClass:"icon-intake",title:"Social & Developmental History",time:"",meta:"Life history and social context",content:`
+      <div class="form-group full"><label>Developmental History</label>
+        <textarea rows="2" placeholder="Any known developmental delays, significant childhood events, adverse childhood experiences (ACEs), educational history..."></textarea></div>
+      <div class="form-group full"><label>Social History</label>
+        <textarea rows="3" placeholder="Peer relationships, social supports, community involvement, significant life events (moves, losses, relationship changes)..."></textarea></div>
+      <div class="form-group full"><label>Trauma History</label>
+        <textarea rows="3" placeholder="Any history of trauma (physical, emotional, sexual, neglect, community violence, accidents, natural disasters). Note: client can describe without full disclosure. Assess impact on current functioning."></textarea>
+        <div class="form-hint">Document what is clinically relevant. Use sensitive, client-led language.</div></div>`},
+    {id:"cultural",icon:"🌐",iconClass:"icon-intake",title:"Cultural & Spiritual Factors",time:"",meta:"Identity, values, and meaning-making",content:`
+      <div class="form-row">
+        <div class="form-group"><label>Cultural / Ethnic Identity</label><input type="text" placeholder="Client's self-identified cultural background"></div>
+        <div class="form-group"><label>Religious / Spiritual Identity</label><input type="text" placeholder="Client's stated beliefs or practices"></div>
+      </div>
+      <div class="form-group full"><label>Cultural Factors Relevant to Treatment</label>
+        <textarea rows="3" placeholder="How do cultural, religious, or spiritual beliefs affect the client's understanding of mental health, help-seeking, or treatment goals? Any cultural considerations for the therapeutic relationship?"></textarea></div>`},
+    {id:"employment",icon:"🏠",iconClass:"icon-intake",title:"Employment & Living Situation",time:"",meta:"Stability, resources, and stressors",content:`
+      <div class="form-row">
+        <div class="form-group"><label>Employment Status</label>
+          <select><option value="">Select…</option><option>Employed full-time</option><option>Employed part-time</option><option>Self-employed</option><option>Unemployed — seeking work</option><option>Unemployed — not seeking</option><option>Student</option><option>Retired</option><option>Disability</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Occupation / Field</label><input type="text" placeholder="Current or most recent"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Housing Status</label>
+          <select><option value="">Select…</option><option>Stable — owns home</option><option>Stable — renting</option><option>Living with family/friends</option><option>Unstable / at risk</option><option>Homeless / shelter</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Financial Stressors</label><input type="text" placeholder="e.g. none, debt, unemployment, food insecurity"></div>
+      </div>
+      <div class="form-group full"><label>Other Psychosocial Stressors</label>
+        <textarea rows="2" placeholder="Legal issues, immigration status, caregiver burden, recent losses, relationship conflicts, housing instability..."></textarea></div>`},
+    {id:"risk",icon:"⚠️",iconClass:"icon-safety",title:"Risk & Safety Assessment",time:"",meta:"Suicidality, self-harm, harm to others",content:`
+      <div class="alert-box"><strong>⚠ Clinical Note</strong>This section must be completed at every intake. If any risk is identified, follow your program's safety workflow and consult supervisor before proceeding.</div>
+      <div class="form-section-title">Suicidality</div>
+      <div class="form-row">
+        <div class="form-group"><label>Current Suicidal Ideation</label>
+          <div class="radio-group">
+            <div class="radio-opt" onclick="selectRadio(this,'si')"><input type="radio" name="si"><label>None</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'si')"><input type="radio" name="si"><label>Passive ideation (wishes to be dead)</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'si')"><input type="radio" name="si"><label>Active ideation — no plan</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'si')"><input type="radio" name="si"><label>Active ideation — with plan</label></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Suicide History</label>
+          <div class="radio-group">
+            <div class="radio-opt" onclick="selectRadio(this,'sa')"><input type="radio" name="sa"><label>No prior attempts</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'sa')"><input type="radio" name="sa"><label>1 prior attempt</label></div>
+            <div class="radio-opt" onclick="selectRadio(this,'sa')"><input type="radio" name="sa"><label>Multiple prior attempts</label></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-group full"><label>Self-Harm History</label>
+        <textarea rows="2" placeholder="Current or past non-suicidal self-injury — type, frequency, last occurrence, function..."></textarea></div>
+      <div class="form-group full"><label>Harm to Others</label>
+        <textarea rows="2" placeholder="Any history of or current ideation regarding harm to others. Note any duty to warn considerations."></textarea></div>
+      <div class="form-group full"><label>Protective Factors</label>
+        <textarea rows="2" placeholder="Reasons for living, social supports, religious beliefs, children/pets, future goals, prior help-seeking..."></textarea></div>
+      <div class="form-group full"><label>Safety Plan in Place</label>
+        <div class="radio-group" style="flex-direction:row;gap:8px;">
+          <div class="radio-opt" onclick="selectRadio(this,'sp')"><input type="radio" name="sp"><label>Yes — documented</label></div>
+          <div class="radio-opt" onclick="selectRadio(this,'sp')"><input type="radio" name="sp"><label>No — not indicated</label></div>
+          <div class="radio-opt" onclick="selectRadio(this,'sp')"><input type="radio" name="sp"><label>No — needs to be developed</label></div>
+        </div>
+      </div>`},
+    {id:"strengths",icon:"💪",iconClass:"icon-close-session",title:"Client Strengths & Supports",time:"",meta:"Assets to build the treatment plan on",content:`
+      <div class="form-group full"><label>Client Strengths <span class="req">*</span></label>
+        <textarea rows="3" placeholder="Personal qualities, skills, resilience factors, past coping successes, areas of competence and pride..."></textarea></div>
+      <div class="form-group full"><label>Social Supports</label>
+        <textarea rows="2" placeholder="Family, friends, community, faith community, coworkers — who can the client turn to?"></textarea></div>
+      <div class="form-group full"><label>Motivation for Treatment</label>
+        <textarea rows="2" placeholder="What brings the client to treatment now? What do they hope to achieve? Level of motivation (0–10)?"></textarea></div>`},
+    {id:"diagnosis",icon:"📊",iconClass:"icon-data",title:"DSM Diagnosis",time:"",meta:"Clinical impression and diagnostic formulation",content:`
+      <div class="tip-box"><strong>Note</strong>Provisional diagnoses are appropriate at intake. Confirm or revise based on full assessment and treatment response.</div>
+      <div class="form-row">
+        <div class="form-group w2"><label>Primary Diagnosis <span class="req">*</span></label><input type="text" placeholder="e.g. F41.1 Generalized Anxiety Disorder"></div>
+        <div class="form-group"><label>Severity</label>
+          <select><option value="">Select…</option><option>Mild</option><option>Moderate</option><option>Severe</option></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group w2"><label>Secondary Diagnosis</label><input type="text" placeholder="e.g. F32.1 Major Depressive Disorder, moderate"></div>
+        <div class="form-group"><label>Severity</label>
+          <select><option value="">Select…</option><option>Mild</option><option>Moderate</option><option>Severe</option></select>
+        </div>
+      </div>
+      <div class="form-group full"><label>Additional Diagnoses / Rule-outs</label><input type="text" placeholder="Other diagnoses being considered or ruled out"></div>
+      <div class="form-group full"><label>Clinical Formulation</label>
+        <textarea rows="4" placeholder="Brief biopsychosocial formulation: How do biological, psychological, and social factors contribute to the client's current presentation? What maintains the symptoms?"></textarea></div>
+      <div class="form-group full"><label>Appropriateness for SYNW CBT Program</label>
+        <div class="radio-group" style="flex-direction:row;gap:8px;flex-wrap:wrap;">
+          <div class="radio-opt" onclick="selectRadio(this,'fit')"><input type="radio" name="fit"><label>✅ Appropriate fit</label></div>
+          <div class="radio-opt" onclick="selectRadio(this,'fit')"><input type="radio" name="fit"><label>⚠️ Appropriate with modifications</label></div>
+          <div class="radio-opt" onclick="selectRadio(this,'fit')"><input type="radio" name="fit"><label>❌ Step-up care needed</label></div>
+        </div>
+      </div>
+      <div class="form-group full"><label>Notes on Program Fit / Modifications Needed</label>
+        <textarea rows="2" placeholder="Any adaptations, pacing changes, or clinical considerations for this client in the 6-week program..."></textarea></div>`}
+  ],
+  showSOAP:false
+},
+
+txplan:{
+  topbarWeek:"Treatment Plan",
+  topbarFocus:"Complete before Session 2",
+  headerClass:"amber-header",
+  headerTag:"Treatment Planning",
+  title:"Treatment Plan",
+  subtitle:"Developed after intake assessment — due before Week 2 session",
+  aim:"Establish a clear, collaborative, and measurable treatment plan to guide the 6-week CBT program.",
+  measures:[],
+  sections:[
+    {id:"txinfo",icon:"📋",iconClass:"icon-tx",title:"Plan Information",time:"",meta:"",content:`
+      <div class="form-row">
+        <div class="form-group"><label>Client Initials <span class="req">*</span></label><input type="text" placeholder="e.g. J.D."></div>
+        <div class="form-group"><label>Therapist Name <span class="req">*</span></label><input type="text" placeholder="Full name"></div>
+        <div class="form-group"><label>Date of Plan <span class="req">*</span></label><input type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group w2"><label>Primary Diagnosis <span class="req">*</span></label><input type="text" placeholder="e.g. F41.1 Generalized Anxiety Disorder"></div>
+        <div class="form-group"><label>Secondary Diagnosis</label><input type="text" placeholder="e.g. F32.1 MDD, moderate"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Treatment Modality</label><input type="text" value="CBT — See You Next Week 6-Week Program" readonly style="background:#f0f0f0;color:var(--muted)"></div>
+        <div class="form-group"><label>Session Frequency</label>
+          <select><option>Weekly</option><option>Biweekly</option><option>As clinically indicated</option></select>
+        </div>
+        <div class="form-group"><label>Expected Duration</label><input type="text" value="6 sessions" readonly style="background:#f0f0f0;color:var(--muted)"></div>
+      </div>`},
+    {id:"strengths_tx",icon:"💪",iconClass:"icon-close-session",title:"Client Strengths",time:"",meta:"Assets to build treatment on",content:`
+      <div class="form-group full"><label>Client Strengths <span class="req">*</span></label>
+        <textarea rows="3" placeholder="Pull from psychosocial assessment — personal qualities, coping skills, supports, motivation, resilience factors..."></textarea></div>
+      <div class="form-group full"><label>Barriers to Treatment</label>
+        <textarea rows="2" placeholder="Potential obstacles: schedule conflicts, motivation, transportation, technology access, cognitive limitations, cultural factors, trauma history..."></textarea></div>`},
+    {id:"goals",icon:"🎯",iconClass:"icon-tx",title:"Treatment Goals & Objectives",time:"",meta:"1–3 goals with measurable objectives",content:`
+      <div class="tip-box"><strong>Format</strong>Goals should be specific, measurable, and stated in the client's own language where possible. Each goal should have 2–3 objectives describing how you'll get there.</div>
+      <div class="goal-block">
+        <div class="goal-num">Goal 1</div>
+        <div class="form-group full"><label>Goal Statement <span class="req">*</span></label>
+          <input type="text" placeholder="e.g. Reduce symptoms of anxiety that interfere with daily functioning"></div>
+        <div class="form-group full" style="margin-top:8px"><label>Objective 1</label>
+          <input type="text" placeholder="e.g. Client will identify and log automatic thoughts 3x/week using CBT thought monitoring"></div>
+        <div class="form-group full" style="margin-top:6px"><label>Objective 2</label>
+          <input type="text" placeholder="e.g. Client will practice cognitive restructuring and complete 2 thought records per week"></div>
+        <div class="form-group full" style="margin-top:6px"><label>Objective 3</label>
+          <input type="text" placeholder="e.g. Client will report GAD-7 score decrease of 5+ points by Week 6"></div>
+      </div>
+      <div class="goal-block">
+        <div class="goal-num">Goal 2</div>
+        <div class="form-group full"><label>Goal Statement</label>
+          <input type="text" placeholder="e.g. Improve mood and daily functioning through behavioral activation"></div>
+        <div class="form-group full" style="margin-top:8px"><label>Objective 1</label>
+          <input type="text" placeholder="e.g. Client will schedule and complete 2 values-based activities per week"></div>
+        <div class="form-group full" style="margin-top:6px"><label>Objective 2</label>
+          <input type="text" placeholder="e.g. Client will rate mood before and after activities to track behavioral impact"></div>
+        <div class="form-group full" style="margin-top:6px"><label>Objective 3</label>
+          <input type="text" placeholder="e.g. Client will report PHQ-9 score decrease by Week 6"></div>
+      </div>
+      <div class="goal-block">
+        <div class="goal-num">Goal 3 (if applicable)</div>
+        <div class="form-group full"><label>Goal Statement</label>
+          <input type="text" placeholder="e.g. Develop a relapse prevention plan to maintain gains after program completion"></div>
+        <div class="form-group full" style="margin-top:8px"><label>Objective 1</label>
+          <input type="text" placeholder=""></div>
+        <div class="form-group full" style="margin-top:6px"><label>Objective 2</label>
+          <input type="text" placeholder=""></div>
+      </div>`},
+    {id:"interventions_tx",icon:"🛠️",iconClass:"icon-skill",title:"Planned Interventions",time:"",meta:"CBT techniques planned for this client",content:`
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px">Check all interventions planned for this client's course of treatment:</p>
+      <div class="checkbox-group">
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Behavioral Activation — scheduling values-based activities</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Thought Monitoring — identifying automatic thoughts</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Cognitive Restructuring — evidence testing, balanced thinking</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Problem-Solving — structured action planning</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Assertive Communication / Boundary Setting</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Exposure Therapy — fear ladder, prediction vs. outcome</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Worry Management — scheduled worry time, solvable/unsolvable</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Body-Based Anxiety Skills — grounding, paced breathing</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Sleep-Focused CBT — wake time anchor, wind-down routine</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Psychoeducation — CBT model, fight/flight, thought-emotion link</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Relapse Prevention Planning</label></div>
+        <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Other (describe below)</label></div>
+      </div>
+      <div class="form-group full" style="margin-top:10px"><label>Additional Interventions / Notes</label>
+        <textarea rows="2" placeholder="Any other interventions or adaptations planned for this client..."></textarea></div>`},
+    {id:"coordination",icon:"🤝",iconClass:"icon-intake",title:"Care Coordination",time:"",meta:"Referrals and collateral contacts",content:`
+      <div class="form-group full"><label>Current Providers</label>
+        <textarea rows="2" placeholder="PCP, psychiatrist, case manager, other therapists — names and roles..."></textarea></div>
+      <div class="form-group full"><label>Referrals Needed</label>
+        <textarea rows="2" placeholder="Psychiatric evaluation, medication management, substance use treatment, housing, benefits, other services..."></textarea></div>
+      <div class="form-group full"><label>Releases of Information</label>
+        <textarea rows="2" placeholder="ROIs obtained or needed — who, for what purpose..."></textarea></div>`},
+    {id:"txsignoff",icon:"✅",iconClass:"icon-close-session",title:"Plan Review & Sign-Off",time:"",meta:"Client review and therapist signature",content:`
+      <div class="form-group full"><label>Client Participation in Plan Development</label>
+        <textarea rows="2" placeholder="Describe how the client was involved in developing goals and selecting interventions. Note any areas of disagreement or modification based on client input..."></textarea></div>
+      <div class="form-group full"><label>Client Agreement with Plan</label>
+        <div class="radio-group" style="flex-direction:row;gap:8px;flex-wrap:wrap;">
+          <div class="radio-opt" onclick="selectRadio(this,'agree')"><input type="radio" name="agree"><label>✅ Client agrees with plan as written</label></div>
+          <div class="radio-opt" onclick="selectRadio(this,'agree')"><input type="radio" name="agree"><label>⚠️ Client agrees with modifications noted above</label></div>
+          <div class="radio-opt" onclick="selectRadio(this,'agree')"><input type="radio" name="agree"><label>📋 Plan reviewed verbally — written consent pending</label></div>
+        </div>
+      </div>
+      <div class="form-row" style="margin-top:14px">
+        <div class="form-group"><label>Therapist Signature / Name</label><input type="text" placeholder="Full name"></div>
+        <div class="form-group"><label>Date</label><input type="date"></div>
+        <div class="form-group"><label>Supervisor Review Date</label><input type="date"></div>
+      </div>`}
+  ],
+  showSOAP:false
+},
+
+w1:{num:1,title:"Orientation, Goals & Behavioral Activation",focus:"Stabilize quickly, increase structure, start behavior change",aim:"Stabilize quickly, increase structure, and start behavior change immediately.",measures:["PHQ-9","GAD-7","ISI"],showSOAP:true,
+sections:[
+{id:"welcome",icon:"👋",iconClass:"icon-welcome",title:"Welcome + Bridge",time:"3–5 min",meta:"Open the session, check safety",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Orient client to the 6-week model: skills, practice, homework each session</label></div><div class="check-item"><input type="checkbox"><label>"What's the headline since last session?" (or since intake)</label></div><div class="check-item"><input type="checkbox"><label>Safety check: "Any safety concerns since we last met?"</label></div></div><div class="script-box">We're going to keep this practical and skills-based so you leave with something you can use each week.</div>`},
+{id:"data",icon:"📋",iconClass:"icon-data",title:"Administer Measures",time:"5 min",meta:"PHQ-9 · GAD-7 · ISI — record in SOAP note",content:`<div class="alert-box"><strong>⚠ Safety Trigger</strong>If PHQ-9 item 9 > 0 — complete a brief risk assessment and follow your program's safety workflow and supervisor consultation process.</div><div class="script-box">Before we begin, we're going to complete the PHQ-9 and GAD-7 to track symptoms and guide our plan. We're also completing the ISI today to track sleep from the start to the end of the program.</div>`},
+{id:"skill",icon:"📖",iconClass:"icon-skill",title:"Teach: CBT Triangle + Behavioral Activation",time:"10–15 min",meta:"Psychoeducation + BA framework",content:`<h4>CBT Triangle</h4><p>Thoughts, feelings, and behaviors are all connected — changing one changes the others.</p><h4>Behavioral Activation</h4><p>Core message: we don't wait to feel better to act — action helps the nervous system shift.</p><div class="script-box">Your brain is doing what brains do under stress — scanning for threat and predicting the worst.</div><div class="script-box">We don't wait to feel better to act — action helps your nervous system shift.</div><div class="checklist"><div class="check-item"><input type="checkbox"><label>1–2 goals identified in the client's own words</label></div><div class="check-item"><input type="checkbox"><label>If sleep is a target: introduce consistent wake time as the anchor</label></div></div>`},
+{id:"practice",icon:"✏️",iconClass:"icon-practice",title:"In-Session Practice: Weekly Activation Plan",time:"10–15 min",meta:"Build the plan together",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>🌿 Easy win — 5 to 10 minutes, low barrier</label></div><div class="check-item"><input type="checkbox"><label>💪 Health action — movement, hydration, or routine</label></div><div class="check-item"><input type="checkbox"><label>🤝 Connection action — text, call, or community</label></div><div class="check-item"><input type="checkbox"><label>🌟 Values-based action — something personally meaningful</label></div></div><div class="tip-box"><strong>Tip</strong>At least two activities need a specific day AND time scheduled. Vague plans don't get done.</div>`},
+{id:"assign",icon:"🏠",iconClass:"icon-assign",title:"Assign Homework",time:"5–8 min",meta:"Small, specific, confidence-checked",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Complete 2 scheduled activities — rate mood before/after (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Choose one daily routine anchor</label></div><div class="check-item"><input type="checkbox"><label>If sleep is an issue: test one sleep habit consistently</label></div></div><div class="script-box">On a 0–10 scale, how confident are you you'll do this? If it's under a 7, we're going to shrink it so it's doable.</div>`},
+{id:"close",icon:"✅",iconClass:"icon-close-session",title:"Close",time:"1–2 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Summarize: action shifts mood</label></div><div class="check-item"><input type="checkbox"><label>Restate homework clearly</label></div><div class="check-item"><input type="checkbox"><label>Confirm next appointment — remind them to bring thought logs</label></div></div>`}
+]},
+
+w2:{num:2,title:"Identify Triggers & Automatic Thoughts",focus:"Recognize the thought–emotion–behavior loop",aim:"Help the client recognize the thought–emotion–behavior loop.",measures:[],showSOAP:true,
+sections:[
+{id:"welcome",icon:"👋",iconClass:"icon-welcome",title:"Welcome + Bridge",time:"3–5 min",meta:"Open, check safety",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>"What's the headline since last session?"</label></div><div class="check-item"><input type="checkbox"><label>Safety check</label></div></div>`},
+{id:"data",icon:"📊",iconClass:"icon-data",title:"Brief Check-In",time:"2–3 min",meta:"0–10 ratings — no formal measures",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Worst symptoms (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Interference (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Days practiced (0–7)</label></div><div class="check-item"><input type="checkbox"><label>Sleep quick check</label></div></div>`},
+{id:"homework",icon:"🔍",iconClass:"icon-homework",title:"Homework Review",time:"8–10 min",meta:"BA activities",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Review scheduled activities — completed / skipped?</label></div><div class="check-item"><input type="checkbox"><label>Reinforce any effort</label></div><div class="check-item"><input type="checkbox"><label>Troubleshoot barriers if needed</label></div></div><div class="script-box">Let's figure out what got in the way and make the assignment smaller. What's the easiest version you can do this week?</div>`},
+{id:"skill",icon:"📖",iconClass:"icon-skill",title:"Teach: Automatic Thoughts",time:"10–15 min",meta:"Thought–emotion–behavior loop",content:`<ul><li>Thoughts happen fast — the brain is on autopilot under stress</li><li>Same event → different thoughts → very different feelings</li><li>Situation → Thought → Feeling → Behavior (loops back)</li></ul><div class="script-box">Let's slow it down — what did your mind say in that moment?</div>`},
+{id:"practice",icon:"✏️",iconClass:"icon-practice",title:"In-Session Practice: Thought Log",time:"10–15 min",meta:"One real example from this week",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Situation identified</label></div><div class="check-item"><input type="checkbox"><label>Emotion named and rated (0–100)</label></div><div class="check-item"><input type="checkbox"><label>Automatic thought captured</label></div></div><h4>If client can't identify a thought:</h4><ul><li>"What did it mean about <em>you</em>?"</li><li>"What did it mean about the <em>future</em>?"</li><li>"If your emotion could talk, what would it say?"</li></ul>`},
+{id:"assign",icon:"🏠",iconClass:"icon-assign",title:"Assign Homework",time:"5–8 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>3 short thought logs (situation → emotion → thought)</label></div><div class="check-item"><input type="checkbox"><label>Continue BA: 2 scheduled activities</label></div></div><div class="script-box">Small steps count. Consistency beats intensity.</div>`},
+{id:"close",icon:"✅",iconClass:"icon-close-session",title:"Close",time:"1–2 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Summarize: automatic thoughts can be caught</label></div><div class="check-item"><input type="checkbox"><label>Restate homework</label></div><div class="check-item"><input type="checkbox"><label>Remind: next session has PHQ-9 and GAD-7</label></div></div>`}
+]},
+
+w3:{num:3,title:"Midpoint Review & Cognitive Restructuring",focus:"Use symptom data to guide the second half",aim:"Use symptom data to guide the second half of treatment and teach balanced thinking.",measures:["PHQ-9","GAD-7"],showSOAP:true,
+sections:[
+{id:"welcome",icon:"👋",iconClass:"icon-welcome",title:"Welcome + Bridge",time:"3–5 min",meta:"Open, check safety",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>"What's the headline since last session?"</label></div><div class="check-item"><input type="checkbox"><label>Safety check</label></div></div>`},
+{id:"data",icon:"📋",iconClass:"icon-data",title:"Administer Measures + Midpoint Review",time:"5–8 min",meta:"PHQ-9 · GAD-7 — compare to Week 1",content:`<div class="alert-box"><strong>⚠ Safety Trigger</strong>If PHQ-9 item 9 > 0 — complete risk assessment and follow safety workflow.</div><div class="script-box">Your Week 1 scores were __ and __. Today they're __ and __. That helps us see what's improving and what we should adjust.</div><div class="decision-grid"><div class="decision-row"><div class="decision-icon">✅</div><div class="decision-text"><strong>Improving:</strong> Continue track, increase practice repetitions.</div></div><div class="decision-row"><div class="decision-icon">➡️</div><div class="decision-text"><strong>Flat:</strong> Shrink homework, increase in-session practice.</div></div><div class="decision-row"><div class="decision-icon">⚠️</div><div class="decision-text"><strong>Worse:</strong> Consult supervisor. Prioritize stabilization.</div></div></div>`},
+{id:"homework",icon:"🔍",iconClass:"icon-homework",title:"Homework Review",time:"8–10 min",meta:"Thought logs",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Review 3 thought logs — patterns?</label></div><div class="check-item"><input type="checkbox"><label>Reinforce effort; troubleshoot if not completed</label></div></div>`},
+{id:"skill",icon:"📖",iconClass:"icon-skill",title:"Teach: Cognitive Restructuring",time:"10–15 min",meta:"Evidence testing → balanced thought",content:`<ol><li>Evidence <em>supporting</em> the thought</li><li>Evidence <em>against</em> the thought</li><li>A more balanced, believable alternative</li><li>Re-rate belief (0–100) and emotion (0–100)</li></ol><div class="script-box">The feeling is real; the conclusion your mind is making may not be accurate.</div><div class="script-box">What's a more balanced thought you can actually believe?</div>`},
+{id:"practice",icon:"✏️",iconClass:"icon-practice",title:"In-Session Practice: Full Thought Record",time:"10–15 min",meta:"Five-part thought record",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Situation → Emotion (0–100) → Automatic thought</label></div><div class="check-item"><input type="checkbox"><label>Evidence for / against explored</label></div><div class="check-item"><input type="checkbox"><label>Balanced thought written</label></div><div class="check-item"><input type="checkbox"><label>Emotion re-rated (0–100)</label></div></div>`},
+{id:"assign",icon:"🏠",iconClass:"icon-assign",title:"Assign Homework",time:"5–8 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>2 full thought records (or 4 mini versions)</label></div><div class="check-item"><input type="checkbox"><label>Continue BA: 2 scheduled activities</label></div><div class="check-item"><input type="checkbox"><label>One balanced thought to practice daily</label></div></div>`},
+{id:"close",icon:"✅",iconClass:"icon-close-session",title:"Close",time:"1–2 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Summarize: feelings are real, thoughts may not be accurate</label></div><div class="check-item"><input type="checkbox"><label>Restate homework</label></div><div class="check-item"><input type="checkbox"><label>Confirm next session</label></div></div>`}
+]},
+
+w4:{num:4,title:"Problem-Solving & Boundaries",focus:"Reduce overwhelm by shifting from rumination to action",aim:"Reduce overwhelm by shifting from rumination to action.",measures:[],showSOAP:true,
+sections:[
+{id:"welcome",icon:"👋",iconClass:"icon-welcome",title:"Welcome + Bridge",time:"3–5 min",meta:"Open, check safety",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Headline since last session</label></div><div class="check-item"><input type="checkbox"><label>Safety check</label></div></div>`},
+{id:"data",icon:"📊",iconClass:"icon-data",title:"Brief Check-In",time:"2–3 min",meta:"0–10 ratings only",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Worst symptoms (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Interference (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Days practiced (0–7)</label></div></div>`},
+{id:"homework",icon:"🔍",iconClass:"icon-homework",title:"Homework Review",time:"8–10 min",meta:"Thought records",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Review thought records — patterns, themes?</label></div><div class="check-item"><input type="checkbox"><label>Troubleshoot if not completed</label></div></div>`},
+{id:"skill",icon:"📖",iconClass:"icon-skill",title:"Teach: Problem-Solving OR Boundaries",time:"10–15 min",meta:"Select one module",content:`<div class="tip-box"><strong>Choose One</strong>Select based on what is most clinically relevant right now.</div><h4>Option A — Problem-Solving Steps</h4><ol><li>Define the problem (specific)</li><li>Set a goal</li><li>Brainstorm options</li><li>Pros/cons</li><li>Choose a solution</li><li>Plan steps + obstacles</li><li>Review next session</li></ol><h4>Option B — Assertive Communication</h4><div class="script-box">When ___ happens, I feel ___. I need ___. If that can't happen, I will ___.</div>`},
+{id:"practice",icon:"✏️",iconClass:"icon-practice",title:"In-Session Practice",time:"10–15 min",meta:"Full plan or role-play",content:`<h4>Option A</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Full problem-solving plan completed</label></div></div><h4>Option B</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Therapist models boundary statement once</label></div><div class="check-item"><input type="checkbox"><label>Client practices once</label></div></div>`},
+{id:"assign",icon:"🏠",iconClass:"icon-assign",title:"Assign Homework",time:"5–8 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Option A: First step within 48 hours</label></div><div class="check-item"><input type="checkbox"><label>Option B: Deliver one boundary using the script</label></div><div class="check-item"><input type="checkbox"><label>Continue one BA activity</label></div></div>`},
+{id:"close",icon:"✅",iconClass:"icon-close-session",title:"Close",time:"1–2 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Summarize today's skill</label></div><div class="check-item"><input type="checkbox"><label>Restate homework</label></div><div class="check-item"><input type="checkbox"><label>Confirm next session</label></div></div>`}
+]},
+
+w5:{num:5,title:"Anxiety Tools",focus:"Reduce avoidance, build coping confidence",aim:"Reduce avoidance and increase coping confidence.",measures:[],showSOAP:true,
+sections:[
+{id:"welcome",icon:"👋",iconClass:"icon-welcome",title:"Welcome + Bridge",time:"3–5 min",meta:"Open, check safety",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Headline since last session</label></div><div class="check-item"><input type="checkbox"><label>Safety check</label></div></div>`},
+{id:"data",icon:"📊",iconClass:"icon-data",title:"Brief Check-In",time:"2–3 min",meta:"0–10 ratings",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Worst symptoms (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Interference (0–10)</label></div><div class="check-item"><input type="checkbox"><label>Days practiced (0–7)</label></div></div>`},
+{id:"homework",icon:"🔍",iconClass:"icon-homework",title:"Homework Review",time:"8–10 min",meta:"Problem-solving / boundary attempt",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Did the client take the 48-hour action step?</label></div><div class="check-item"><input type="checkbox"><label>If boundary delivered — how did it go?</label></div><div class="check-item"><input type="checkbox"><label>Reinforce effort; troubleshoot barriers</label></div></div>`},
+{id:"skill",icon:"📖",iconClass:"icon-skill",title:"Teach: Anxiety Module",time:"10–15 min",meta:"Select one module",content:`<div class="tip-box"><strong>Choose One Module</strong></div><h4>Module A — Exposure Planning</h4><ul><li>Fear ladder (0–100), starting item 30–50</li><li>Prediction vs. outcome tracking</li></ul><div class="script-box">Avoidance gives short-term relief and long-term anxiety.</div><h4>Module B — Worry Management</h4><ul><li>15 min/day worry time · solvable vs. unsolvable</li></ul><div class="script-box">Worry feels productive, but it's often a loop.</div><h4>Module C — Body-Based Skills</h4><ul><li>Fight/flight psychoeducation · grounding · paced breathing · coping statement</li></ul>`},
+{id:"practice",icon:"✏️",iconClass:"icon-practice",title:"In-Session Practice",time:"10–15 min",meta:"Practice the selected module",content:`<h4>Module A</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Fear ladder built</label></div><div class="check-item"><input type="checkbox"><label>First item selected and prediction written</label></div></div><h4>Module B</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>3–5 worries sorted</label></div><div class="check-item"><input type="checkbox"><label>One solvable worry problem-solved</label></div></div><h4>Module C</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Full routine practiced in session</label></div><div class="check-item"><input type="checkbox"><label>Client leads second run-through</label></div></div>`},
+{id:"assign",icon:"🏠",iconClass:"icon-assign",title:"Assign Homework",time:"5–8 min",meta:"Module-specific",content:`<h4>A:</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Two planned exposures with tracking</label></div></div><h4>B:</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Worry time 4 days + one concrete action</label></div></div><h4>C:</h4><div class="checklist"><div class="check-item"><input type="checkbox"><label>Practice coping routine 4 days + use once in real trigger</label></div></div>`},
+{id:"close",icon:"✅",iconClass:"icon-close-session",title:"Close",time:"1–2 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Summarize anxiety tool</label></div><div class="check-item"><input type="checkbox"><label>Restate homework</label></div><div class="check-item"><input type="checkbox"><label>Confirm final session — Week 6 has PHQ-9, GAD-7, ISI</label></div></div>`}
+]},
+
+w6:{num:6,title:"Outcomes Review, Sleep Re-Check & Relapse Prevention",focus:"Consolidate gains, build a maintenance plan, step-down",aim:"Consolidate gains and create a realistic plan to maintain progress.",measures:["PHQ-9","GAD-7","ISI"],showSOAP:true,
+sections:[
+{id:"welcome",icon:"👋",iconClass:"icon-welcome",title:"Welcome + Bridge",time:"3–5 min",meta:"Final session open",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>"What's the headline since last session?"</label></div><div class="check-item"><input type="checkbox"><label>Safety check</label></div><div class="check-item"><input type="checkbox"><label>Acknowledge this is the final session</label></div></div>`},
+{id:"data",icon:"📋",iconClass:"icon-data",title:"Administer Final Measures",time:"5 min",meta:"PHQ-9 · GAD-7 · ISI — compare all timepoints",content:`<div class="alert-box"><strong>⚠ Safety Trigger</strong>If PHQ-9 item 9 > 0 — complete risk assessment before closing the episode.</div><div class="script-box">Progress doesn't mean you'll never struggle again. It means you'll recognize patterns faster and respond with tools.</div><p>Compare Week 6 scores to Week 1 and Week 3. Name progress clearly in plain language.</p>`},
+{id:"homework",icon:"🔍",iconClass:"icon-homework",title:"Homework Review + Top Skills",time:"8–10 min",meta:"Anxiety module + top 3 skills",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Review Week 5 homework</label></div><div class="check-item"><input type="checkbox"><label>Identify top 3 skills that helped most</label></div></div>`},
+{id:"skill",icon:"📖",iconClass:"icon-skill",title:"Build Relapse Prevention Plan",time:"15 min",meta:"Four-part written plan",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>🚨 Early warning signs</label></div><div class="check-item"><input type="checkbox"><label>⚡ 24-hour response plan</label></div><div class="check-item"><input type="checkbox"><label>📞 Who to contact — support + professional</label></div><div class="check-item"><input type="checkbox"><label>🏥 When to seek more help</label></div></div><div class="script-box">Progress isn't never struggling again — it's responding faster with tools.</div>`},
+{id:"practice",icon:"✏️",iconClass:"icon-practice",title:"Finalize Maintenance Routine",time:"10 min",meta:"What the client carries forward",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Top 3 skills named and written down</label></div><div class="check-item"><input type="checkbox"><label>One weekly maintenance habit identified</label></div><div class="check-item"><input type="checkbox"><label>Sleep plan confirmed if ISI remains elevated</label></div><div class="check-item"><input type="checkbox"><label>Next-step recommendation discussed</label></div></div>`},
+{id:"discharge",icon:"🎓",iconClass:"icon-discharge",title:"Discharge Plan",time:"10–15 min",meta:"End-of-program documentation",content:`
+  <div class="due-badge">📋 Complete at final session</div>
+  <div class="form-section-title">Discharge Summary</div>
+  <div class="form-row">
+    <div class="form-group"><label>Client Initials</label><input type="text" placeholder="e.g. J.D."></div>
+    <div class="form-group"><label>Therapist Name</label><input type="text" placeholder="Full name"></div>
+    <div class="form-group"><label>Discharge Date</label><input type="date"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>Total Sessions Completed</label>
+      <select><option>6 of 6</option><option>5 of 6</option><option>4 of 6</option><option>3 of 6</option><option>2 of 6</option><option>1 of 6</option></select>
+    </div>
+    <div class="form-group"><label>Discharge Type</label>
+      <select><option value="">Select…</option><option>Planned — program complete</option><option>Early — client request</option><option>Early — clinical decision</option><option>Step-up to higher level of care</option><option>Administrative</option></select>
+    </div>
+  </div>
+  <div class="form-section-title">Symptom Scores — Program Outcomes</div>
+  <table class="med-table">
+    <thead><tr><th>Measure</th><th>Week 1 (Baseline)</th><th>Week 3 (Midpoint)</th><th>Week 6 (Discharge)</th><th>Change</th></tr></thead>
+    <tbody>
+      <tr><td style="font-weight:600;color:var(--teal)">PHQ-9</td><td><input type="number" min="0" max="27" placeholder="—"></td><td><input type="number" min="0" max="27" placeholder="—"></td><td><input type="number" min="0" max="27" placeholder="—"></td><td><input type="text" placeholder="e.g. -8" id="phq9change"></td></tr>
+      <tr><td style="font-weight:600;color:var(--teal)">GAD-7</td><td><input type="number" min="0" max="21" placeholder="—"></td><td><input type="number" min="0" max="21" placeholder="—"></td><td><input type="number" min="0" max="21" placeholder="—"></td><td><input type="text" placeholder="e.g. -6"></td></tr>
+      <tr><td style="font-weight:600;color:var(--teal)">ISI</td><td><input type="number" min="0" max="28" placeholder="—"></td><td><input type="text" placeholder="N/A" style="color:var(--muted)"></td><td><input type="number" min="0" max="28" placeholder="—"></td><td><input type="text" placeholder="e.g. -5"></td></tr>
+    </tbody>
+  </table>
+  <div class="form-section-title">Clinical Summary</div>
+  <div class="form-group full"><label>Progress Toward Treatment Goals <span class="req">*</span></label>
+    <textarea rows="4" placeholder="Summarize progress on each treatment goal. Reference score changes. Note which interventions were most effective and client's response to treatment..."></textarea></div>
+  <div class="form-group full"><label>Top 3 Skills Client Will Carry Forward <span class="req">*</span></label>
+    <textarea rows="2" placeholder="1. ___  2. ___  3. ___"></textarea></div>
+  <div class="form-group full"><label>Relapse Prevention Plan Summary</label>
+    <textarea rows="3" placeholder="Summarize the client's relapse prevention plan: early warning signs identified, 24-hour response plan, support contacts, threshold for seeking additional help..."></textarea></div>
+  <div class="form-section-title">Step-Down Plan</div>
+  <div class="form-group full"><label>Clinical Recommendation <span class="req">*</span></label>
+    <div class="checkbox-group">
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Self-monitoring with relapse prevention plan — no additional services needed at this time</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Referred for continued individual therapy</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Referred for psychiatric evaluation / medication management</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Referred for substance use treatment</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Referred for group therapy</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Step-up to higher level of care</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Other (describe below)</label></div>
+    </div>
+  </div>
+  <div class="form-group full"><label>Referral Details / Next Provider</label>
+    <textarea rows="2" placeholder="Name, agency, contact information, urgency of referral..."></textarea></div>
+  <div class="form-group full"><label>Client Given Copy Of</label>
+    <div class="checkbox-group" style="flex-direction:row;flex-wrap:wrap;gap:8px;">
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Relapse prevention plan</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Coping skills summary</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Referral information</label></div>
+      <div class="checkbox-opt" onclick="toggleCheck(this)"><input type="checkbox"><label>Crisis resources</label></div>
+    </div>
+  </div>
+  <div class="form-row" style="margin-top:14px">
+    <div class="form-group"><label>Therapist Signature / Name</label><input type="text" placeholder="Full name"></div>
+    <div class="form-group"><label>Date</label><input type="date"></div>
+    <div class="form-group"><label>Supervisor Review Date</label><input type="date"></div>
+  </div>`},
+{id:"assign",icon:"🏠",iconClass:"icon-assign",title:"Homework (Light)",time:"3 min",meta:"Maintenance focus",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Use one core skill twice in the next week</label></div><div class="check-item"><input type="checkbox"><label>Schedule one support action</label></div><div class="check-item"><input type="checkbox"><label>Follow sleep plan if sleep remains a target</label></div></div>`},
+{id:"close",icon:"✅",iconClass:"icon-close-session",title:"Close & Discharge",time:"2–3 min",meta:"",content:`<div class="checklist"><div class="check-item"><input type="checkbox"><label>Review full-program progress in plain language</label></div><div class="check-item"><input type="checkbox"><label>Acknowledge the client's effort explicitly</label></div><div class="check-item"><input type="checkbox"><label>Confirm step-down plan or next steps</label></div><div class="check-item"><input type="checkbox"><label>Client leaves with written relapse prevention plan</label></div></div><div class="script-box">You've built real tools. The goal now is making them part of how you move through life.</div>`}
+]},
+
+toolbox:{topbarWeek:"CBT Toolbox",topbarFocus:"Quick-reference interventions",headerTag:"Reference",title:"CBT Toolbox",subtitle:"Available throughout the program",aim:"Quick-reference guide to core CBT interventions.",measures:[],showSOAP:false,
+sections:[
+{id:"interventions",icon:"🧠",iconClass:"icon-skill",title:"Core Interventions",time:"Reference",meta:"",content:`<h4>Behavioral Activation</h4><p>Increase mood by scheduling values-based activities and reducing avoidance.</p><h4>Thought Monitoring</h4><p>Identify automatic thoughts that intensify distress.</p><h4>Cognitive Restructuring</h4><p>Test thoughts for accuracy, create believable balanced alternatives.</p><h4>Problem-Solving</h4><p>Move from rumination to action using a structured step plan.</p><h4>Exposure</h4><p>Reduce anxiety by gradually facing avoided triggers.</p><h4>Worry Management</h4><p>Reduce worry loops through scheduled worry time and solvable/unsolvable sorting.</p><h4>Sleep-Focused CBT</h4><p>Improve sleep rhythm using consistent wake time and wind-down routine.</p><h4>Relapse Prevention</h4><p>Create an early-warning and response plan to maintain gains.</p>`},
+{id:"activities",icon:"✏️",iconClass:"icon-practice",title:"Ready-to-Use Activities",time:"Reference",meta:"",content:`<ul><li><strong>Two-Minute Rule:</strong> Start a task for 2 minutes to break inertia.</li><li><strong>Opposite Action:</strong> Identify the emotion urge, choose a healthier opposite.</li><li><strong>Pleasant + Mastery Pairing:</strong> One pleasant event + one mastery task per week.</li><li><strong>Prediction vs. Outcome:</strong> Write prediction, do the action, record what happened.</li><li><strong>Values Check:</strong> "If anxiety wasn't in charge, what would you do this week?"</li><li><strong>Thought Labeling:</strong> Name the pattern without arguing with it.</li><li><strong>Five-Part Thought Record:</strong> Situation → emotion → thought → balanced thought → new emotion.</li><li><strong>48-Hour Micro-Plan:</strong> Smallest next step, scheduled within 48 hours.</li><li><strong>Coping Card:</strong> Feeling · tolerance statement · next step · support plan.</li></ul>`},
+{id:"micro",icon:"⚡",iconClass:"icon-close-session",title:"Micro-Interventions",time:"Reference",meta:"In-the-moment tools",content:`<ul><li><strong>Grounding:</strong> 5-4-3-2-1 sensory scan</li><li><strong>Paced breathing:</strong> Brief and steady</li><li><strong>Emotion labeling:</strong> "Name it to tame it"</li><li><strong>Urge surfing:</strong> Notice urge rise and fall without acting</li><li><strong>Next right step:</strong> One action available right now</li><li><strong>Self-compassion reframe:</strong> "What would I say to someone I love?"</li></ul>`}
+]},
+
+language:{topbarWeek:"Language Bank",topbarFocus:"Scripted phrases for common clinical moments",headerTag:"Reference",title:"Language Bank",subtitle:"Use verbatim or adapt to your style",aim:"Field-tested phrases to keep sessions structured and skills-focused.",measures:[],showSOAP:false,
+sections:[
+{id:"structure",icon:"📖",iconClass:"icon-skill",title:"Structure & Engagement",time:"Reference",meta:"",content:`<div class="script-box">We're going to keep this practical and skills-based so you leave with something you can use.</div><div class="script-box">Today we'll pick one tool, practice it, and make a small plan for the week.</div><div class="script-box">I hear how heavy this is. Let's take two minutes to get it out, then we'll apply a tool so you leave with something practical.</div>`},
+{id:"normalize",icon:"💬",iconClass:"icon-practice",title:"Normalize & Reframe",time:"Reference",meta:"",content:`<div class="script-box">Your brain is doing what brains do under stress — scanning for threat and predicting the worst.</div><div class="script-box">The feeling is real; the conclusion your mind is making may not be accurate.</div><div class="script-box">We don't wait to feel better to act — action helps your nervous system shift.</div><div class="script-box">Small steps count. Consistency beats intensity.</div>`},
+{id:"thought",icon:"🧠",iconClass:"icon-skill",title:"Thought Work",time:"Reference",meta:"",content:`<div class="script-box">Let's slow it down — what did your mind say in that moment?</div><div class="script-box">What's the evidence for that thought, and what's the evidence against it?</div><div class="script-box">What's a more balanced thought you can actually believe?</div>`},
+{id:"hw",icon:"🏠",iconClass:"icon-assign",title:"Homework & Confidence",time:"Reference",meta:"",content:`<div class="script-box">On a 0–10 scale, how confident are you you'll do this? If it's under a 7, we're going to shrink it so it's doable.</div><div class="script-box">Let's figure out what got in the way and make the assignment smaller. What's the easiest version you can do this week?</div>`},
+{id:"specialist",icon:"🛡️",iconClass:"icon-safety",title:"Anxiety, Sleep & Relapse",time:"Reference",meta:"",content:`<div class="script-box">Avoidance gives short-term relief and long-term anxiety.</div><div class="script-box">Worry feels productive, but it's often a loop.</div><div class="script-box">Sleep improves with rhythm. The wake time is the anchor.</div><div class="script-box">Progress isn't never struggling again — it's responding faster with tools.</div>`}
+]}
+};
+
+
+safety:{
+  topbarWeek:"Safety Plan",
+  topbarFocus:"Telehealth Safety Planning — complete when risk is identified",
+  headerClass:"amber-header",
+  headerTag:"Clinical Form",
+  title:"Safety Plan (Telehealth)",
+  subtitle:"Complete collaboratively with the client when safety concerns are identified",
+  aim:"Create a concrete, personalized safety plan to support the client in managing crisis and reducing risk.",
+  measures:[],
+  showSOAP:false,
+  sections:[
+    {id:"sp_info",icon:"📋",iconClass:"icon-intake",title:"Plan Information",time:"",meta:"",content:`
+      <div class="alert-box"><strong>⚠ Clinical Note</strong>If safety risk exceeds program scope, pause SYNW sessions, consult your supervisor, and follow the escalation protocol immediately.</div>
+      <div class="form-row">
+        <div class="form-group"><label>Client Initials <span class="req">*</span></label><input type="text" placeholder="e.g. J.D."></div>
+        <div class="form-group"><label>Date of Birth</label><input type="date"></div>
+        <div class="form-group"><label>Date Developed / Reviewed <span class="req">*</span></label><input type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Provider Name <span class="req">*</span></label><input type="text" placeholder="Your full name, LMSW"></div>
+        <div class="form-group"><label>Service Delivery</label><input type="text" value="Telehealth / Doxy.me" readonly style="background:#f0f0f0;color:var(--muted)"></div>
+      </div>`},
+    {id:"sp_warning",icon:"⚠️",iconClass:"icon-safety",title:"1. Warning Signs",time:"",meta:"Thoughts, feelings, behaviors, or situations that indicate a crisis may be developing",content:`
+      <div class="form-group full"><label>Warning Signs <span class="req">*</span></label>
+        <textarea rows="4" placeholder="List specific thoughts, feelings, behaviors, or situations that signal crisis may be developing for this client...&#10;•&#10;•&#10;•"></textarea></div>
+      <div class="form-group full"><label>Early Physical Signs (if applicable)</label>
+        <textarea rows="2" placeholder="e.g. racing heart, trouble sleeping, not eating, isolating...&#10;•&#10;•"></textarea></div>`},
+    {id:"sp_coping",icon:"💪",iconClass:"icon-close-session",title:"2. Internal Coping Strategies",time:"",meta:"Things the client can do on their own before reaching out to others",content:`
+      <div class="form-group full"><label>Internal Coping Strategies <span class="req">*</span></label>
+        <textarea rows="4" placeholder="Things I can do on my own:&#10;• e.g. paced breathing, 5-4-3-2-1 grounding&#10;• e.g. movement or walk&#10;• e.g. journaling, prayer, meditation&#10;• e.g. distraction (music, TV, calling a friend)"></textarea></div>`},
+    {id:"sp_social",icon:"🤝",iconClass:"icon-intake",title:"3. Social Supports for Distraction or Connection",time:"",meta:"People or places that help the client feel less alone",content:`
+      <div class="form-section-title">Support Contacts</div>
+      <div class="form-row">
+        <div class="form-group"><label>Name 1</label><input type="text" placeholder="Name"></div>
+        <div class="form-group"><label>Phone</label><input type="text" placeholder="Phone number"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Name 2</label><input type="text" placeholder="Name"></div>
+        <div class="form-group"><label>Phone</label><input type="text" placeholder="Phone number"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Name 3</label><input type="text" placeholder="Name"></div>
+        <div class="form-group"><label>Phone</label><input type="text" placeholder="Phone number"></div>
+      </div>
+      <div class="form-group full"><label>Safe Places (if applicable)</label>
+        <textarea rows="2" placeholder="Places where the client feels safe and can go if needed..."></textarea></div>`},
+    {id:"sp_crisis",icon:"📞",iconClass:"icon-safety",title:"4. People to Ask for Help During a Crisis",time:"",meta:"Trusted people the client can call when in crisis",content:`
+      <div class="form-row">
+        <div class="form-group"><label>Name 1 <span class="req">*</span></label><input type="text" placeholder="Name"></div>
+        <div class="form-group"><label>Phone</label><input type="text" placeholder="Phone number"></div>
+        <div class="form-group"><label>Relationship</label><input type="text" placeholder="e.g. sister, friend"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Name 2</label><input type="text" placeholder="Name"></div>
+        <div class="form-group"><label>Phone</label><input type="text" placeholder="Phone number"></div>
+        <div class="form-group"><label>Relationship</label><input type="text" placeholder="e.g. sponsor, pastor"></div>
+      </div>`},
+    {id:"sp_professional",icon:"🏥",iconClass:"icon-data",title:"5. Professional Resources",time:"",meta:"Clinical and crisis contacts",content:`
+      <div class="form-row">
+        <div class="form-group"><label>Therapist (You)</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Phone</label><input type="text" placeholder="Your contact number"></div>
+      </div>
+      <div class="form-group full"><label>Primary Care Provider</label><input type="text" placeholder="Name and contact"></div>
+      <div class="form-group full"><label>Local Emergency Room</label><input type="text" placeholder="Name and address"></div>
+      <div class="form-section-title">Crisis Resources</div>
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox"><label>988 Suicide & Crisis Lifeline — call or text <strong>988</strong></label></div>
+        <div class="check-item"><input type="checkbox"><label>Emergency: <strong>911</strong></label></div>
+      </div>
+      <div class="form-group full" style="margin-top:10px"><label>Local Crisis Line (if applicable)</label><input type="text" placeholder="Name and number"></div>`},
+    {id:"sp_means",icon:"🔒",iconClass:"icon-skill",title:"6. Means Safety",time:"",meta:"Reduce access to means of self-harm",content:`
+      <p style="font-size:0.85rem;color:var(--ink);margin-bottom:10px">If I begin having thoughts of harming myself:</p>
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox"><label>I will remove or secure items that could be used for self-harm</label></div>
+        <div class="check-item"><input type="checkbox"><label>I will ask someone to hold onto medications or potentially harmful items</label></div>
+        <div class="check-item"><input type="checkbox"><label>I will avoid being alone when risk increases</label></div>
+      </div>
+      <div class="form-group full" style="margin-top:10px"><label>Specific Means Safety Plan</label>
+        <textarea rows="3" placeholder="Describe specific steps for this client to reduce access to means..."></textarea></div>`},
+    {id:"sp_reasons",icon:"🌟",iconClass:"icon-close-session",title:"7. Reasons for Living / Protective Factors",time:"",meta:"Things that are important and worth staying safe for",content:`
+      <div class="form-group full"><label>Reasons for Living <span class="req">*</span></label>
+        <textarea rows="4" placeholder="Things that are important to me and worth staying safe for:&#10;•&#10;•&#10;•"></textarea></div>`},
+    {id:"sp_action",icon:"⚡",iconClass:"icon-safety",title:"8. Immediate Action Plan",time:"",meta:"What to do if safety risk increases beyond what the client can manage",content:`
+      <div class="form-group full"><label>Immediate Action Steps <span class="req">*</span></label>
+        <textarea rows="3" placeholder="1. I will contact: ___&#10;2. If unavailable, I will call 988 or go to the nearest emergency room&#10;3. If in immediate danger, I will call 911"></textarea></div>
+      <div class="form-section-title">Risk Level at Time of Plan</div>
+      <div class="radio-group" style="flex-direction:row;gap:8px;flex-wrap:wrap;">
+        <div class="radio-opt" onclick="selectRadio(this,'risk')"><input type="radio" name="risk"><label>🟢 Low</label></div>
+        <div class="radio-opt" onclick="selectRadio(this,'risk')"><input type="radio" name="risk"><label>🟡 Moderate</label></div>
+        <div class="radio-opt" onclick="selectRadio(this,'risk')"><input type="radio" name="risk"><label>🔴 High</label></div>
+      </div>
+      <div class="form-group full" style="margin-top:12px"><label>Clinical Notes</label>
+        <textarea rows="3" placeholder="Clinical observations, rationale for risk level, next steps, supervisor consultation..."></textarea></div>`},
+    {id:"sp_sign",icon:"✅",iconClass:"icon-close-session",title:"Signatures",time:"",meta:"Client and provider acknowledgment",content:`
+      <div class="tip-box"><strong>Electronic Signatures</strong>Electronic signatures are legally binding and equivalent to handwritten signatures.</div>
+      <div class="form-row">
+        <div class="form-group"><label>Client Signature (Typed Full Name) <span class="req">*</span></label><input type="text" placeholder="Client types their full name"></div>
+        <div class="form-group"><label>Date <span class="req">*</span></label><input type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Provider Signature (Typed Full Name) <span class="req">*</span></label><input type="text" placeholder="Your full name"></div>
+        <div class="form-group"><label>Date <span class="req">*</span></label><input type="date"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Provider Credentials</label><input type="text" placeholder="e.g. LMSW"></div>
+        <div class="form-group"><label>License Number</label><input type="text" placeholder="Your license number"></div>
+      </div>
+      <div style="margin-top:16px;padding:16px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+        <div style="color:rgba(255,255,255,0.8);font-size:0.83rem;">When complete, submit to supervisor via email</div>
+        <button class="submit-btn" onclick="submitSafetyPlan()" style="background:var(--amber)">✉️ Submit Safety Plan</button>
+      </div>`}
+  ]
+},
+
+resources:{
+  topbarWeek:"Forms & Resources",
+  topbarFocus:"All program forms in one place",
+  headerClass:"",
+  headerTag:"Reference",
+  title:"Forms & Resources",
+  subtitle:"Click any button to open the form",
+  aim:"All SYNW program forms and documents in one place.",
+  measures:[],
+  showSOAP:false,
+  sections:[
+    {id:"onboarding_forms",icon:"📋",iconClass:"icon-intake",title:"Onboarding Forms",time:"",meta:"Complete before seeing clients",content:`
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <a href="https://docs.google.com/forms/d/1-RrvRtfD-uPqgkH-NPnmtyb0BBS3PW15NcCLw64U9fc/viewform" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;text-decoration:none;padding:14px 18px;border-radius:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:0.9rem;transition:background 0.15s;">
+          <span style="font-size:1.2rem">📝</span>
+          <div><div style="font-weight:600">SYNW Clinician Application</div><div style="font-size:0.75rem;opacity:0.7;margin-top:2px">Complete before onboarding</div></div>
+          <span style="margin-left:auto;opacity:0.6">→</span>
+        </a>
+        <a href="https://docs.google.com/forms/d/1A7OD7TpwPeEuaIIs1b10wQaOxSgUR4dXcv-REQt-mKE/viewform" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;text-decoration:none;padding:14px 18px;border-radius:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:0.9rem;transition:background 0.15s;">
+          <span style="font-size:1.2rem">✍️</span>
+          <div><div style="font-weight:600">LMSW Participation Agreement & Signature</div><div style="font-size:0.75rem;opacity:0.7;margin-top:2px">Review and sign before seeing clients</div></div>
+          <span style="margin-left:auto;opacity:0.6">→</span>
+        </a>
+      </div>`},
+    {id:"session_forms",icon:"📝",iconClass:"icon-skill",title:"Session Documentation",time:"",meta:"Complete after every session",content:`
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScPIHsS9aPdrsLFgFMCmNlViaSSp_DuZOZ19pB7JxKK8zErIA/viewform" target="_blank" style="display:flex;align-items:center;gap:12px;background:var(--teal);color:#fff;text-decoration:none;padding:14px 18px;border-radius:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:0.9rem;">
+          <span style="font-size:1.2rem">📋</span>
+          <div><div style="font-weight:600">SOAP Note</div><div style="font-size:0.75rem;opacity:0.8;margin-top:2px">Submit within 24 hours of each session</div></div>
+          <span style="margin-left:auto;opacity:0.8">→</span>
+        </a>
+      </div>`},
+    {id:"clinical_forms",icon:"🆘",iconClass:"icon-safety",title:"Clinical Forms",time:"",meta:"Use when clinically indicated",content:`
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div onclick="document.querySelector('[onclick=\'showPage(\'safety\',this)\']').click()" style="display:flex;align-items:center;gap:12px;background:var(--danger);color:#fff;padding:14px 18px;border-radius:10px;font-family:'IBM Plex Sans',sans-serif;font-weight:500;font-size:0.9rem;cursor:pointer;">
+          <span style="font-size:1.2rem">🆘</span>
+          <div><div style="font-weight:600">Safety Plan (Telehealth)</div><div style="font-size:0.75rem;opacity:0.8;margin-top:2px">Complete when safety concerns are identified</div></div>
+          <span style="margin-left:auto;opacity:0.8">→</span>
+        </div>
+      </div>`},
+    {id:"reminders",icon:"📌",iconClass:"icon-assign",title:"Documentation Reminders",time:"",meta:"",content:`
+      <div class="checklist">
+        <div class="check-item"><input type="checkbox"><label>SOAP notes must be submitted within <strong>24 hours</strong> of each session</label></div>
+        <div class="check-item"><input type="checkbox"><label>Use <strong>client initials only</strong> — never full names</label></div>
+        <div class="check-item"><input type="checkbox"><label>Safety plan must be completed any time risk is identified</label></div>
+        <div class="check-item"><input type="checkbox"><label>Escalate all safety concerns to supervisor <strong>immediately</strong></label></div>
+        <div class="check-item"><input type="checkbox"><label>Sessions must be conducted via <strong>Doxy.me only</strong></label></div>
+        <div class="check-item"><input type="checkbox"><label>Maintain active malpractice insurance at all times</label></div>
+        <div class="check-item"><input type="checkbox"><label>Maintain active supervision throughout participation</label></div>
+      </div>`}
+  ]
+},
+
+// ─────────────────────────────────────────────
+// RENDER ENGINE
+// ─────────────────────────────────────────────
+let currentPageId='intake';
+
+function showPage(id,el){
+  currentPageId=id;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  renderPage();
+}
+
+function renderPage(){
+  const pg=PAGES[currentPageId];
+  document.getElementById('topbarWeek').textContent=pg.topbarWeek;
+  document.getElementById('topbarFocus').textContent=pg.topbarFocus;
+
+  const measHtml=pg.measures&&pg.measures.length
+    ?`<div class="shc-measures">${pg.measures.map(m=>`<span class="measure-badge">📋 ${m}</span>`).join('')}</div>`:'';
+
+  const secHtml=pg.sections.map((s,si)=>{
+    const key=`${currentPageId}_${si}`;
+    const isOpen=openSections[key];
+    const hasTime=s.time&&s.time!=='Reference'&&s.time!=='';
+    return `<div class="section-block">
+      <div class="section-block-header ${isOpen?'open':''}" onclick="toggleSec('${currentPageId}',${si})">
+        <div class="sbh-icon ${s.iconClass}">${s.icon}</div>
+        <div class="sbh-info"><div class="sbh-title">${s.title}</div><div class="sbh-meta">${s.meta}</div></div>
+        ${hasTime?`<div class="sbh-time">${s.time}</div>`:''}
+        <div class="sbh-chevron">▼</div>
+      </div>
+      <div class="section-body ${isOpen?'open':''}" id="sb_${key}">
+        <div style="padding-top:14px">${s.content}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const soapHtml=pg.showSOAP?`
+    <div class="soap-cta" id="soapCTA">
+      <div class="soap-cta-inner">
+        <div class="soap-cta-text">
+          <h3>📝 Ready to write your SOAP note?</h3>
+          <p>When the session is done, open your SOAP note form. Submitted notes go to <strong>gabellofoundation@gmail.com</strong> for supervisor review.</p>
+        </div>
+        <a href="${FORM_URL}" target="_blank" class="soap-open-btn">📋 Open SOAP Note Form</a>
+      </div>
+      <div class="soap-reminder">
+        <div class="reminder-dots">
+          <div class="reminder-dot">Client initials only — no full names</div>
+          <div class="reminder-dot">Include symptom frequency and impact on functioning</div>
+          <div class="reminder-dot">Name specific interventions used today</div>
+          <div class="reminder-dot">Describe client's response to treatment</div>
+        </div>
+      </div>
+    </div>` : '';
+
+  const weekTag=pg.num?`Week ${pg.num} of 6`:(pg.headerTag||'Reference');
+
+  document.getElementById('pageContent').innerHTML=`
+    <div class="session-header-card ${pg.headerClass||''}">
+      <div class="shc-week-num">${weekTag}</div>
+      <div class="shc-title">${pg.title}</div>
+      <div class="shc-subtitle">${pg.subtitle||pg.focus||''}</div>
+      <div class="shc-aim"><strong>Purpose:</strong> ${pg.aim}</div>
+      ${measHtml}
+    </div>
+    ${secHtml}
+    ${soapHtml}`;
+
+  attachAll();
+
+  // Show submit bar for clinical pages
+  const submitBar = document.getElementById('submitBar');
+  const submitConfirm = document.getElementById('submitConfirm');
+  if(submitBar){
+    const showBar = !['toolbox','language'].includes(currentPageId);
+    submitBar.style.display = showBar ? 'flex' : 'none';
+  }
+  if(submitConfirm) submitConfirm.style.display = 'none';
+
+}
+
+function toggleSec(pageId,si){
+  const key=`${pageId}_${si}`;
+  openSections[key]=!openSections[key];
+  const body=document.getElementById(`sb_${key}`);
+  const header=body.previousElementSibling;
+  body.classList.toggle('open',openSections[key]);
+  header.classList.toggle('open',openSections[key]);
+}
+
+function selectRadio(el,name){
+  document.querySelectorAll(`.radio-opt`).forEach(o=>{
+    if(o.querySelector(`input[name="${name}"]`))o.classList.remove('selected');
+  });
+  el.classList.add('selected');
+  el.querySelector('input[type=radio]').checked=true;
+}
+
+function toggleCheck(el){
+  el.classList.toggle('selected');
+  const cb=el.querySelector('input[type=checkbox]');
+  cb.checked=!cb.checked;
+}
+
+function addMedRow(){
+  const tbody=document.getElementById('medBody');
+  if(!tbody)return;
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td>';
+  tbody.appendChild(tr);
+}
+
+function attachAll(){
+  // checklist items
+  document.querySelectorAll('.check-item').forEach(item=>{
+    const cb=item.querySelector('input[type=checkbox]');
+    if(!cb)return;
+    cb.addEventListener('change',()=>item.classList.toggle('checked',cb.checked));
+    item.addEventListener('click',e=>{if(e.target!==cb){cb.checked=!cb.checked;item.classList.toggle('checked',cb.checked);}});
+  });
+}
+
+
+function submitSession(){
+  const pg = PAGES[currentPageId];
+  const weekLabel = pg.num ? 'Week ' + pg.num : pg.title;
+  
+  // Collect all filled textareas and inputs
+  let notes = 'SESSION NOTES — The GA Bello Foundation for Wellness\n';
+  notes += 'SYNW CBT Program · ' + weekLabel + '\n';
+  notes += 'Date: ' + new Date().toLocaleDateString() + '\n';
+  notes += '═══════════════════════════════════════\n\n';
+
+  // Get therapist name and client initials if filled
+  const inputs = document.querySelectorAll('.content input[type=text], .content input[type=date]');
+  inputs.forEach(inp => {
+    const label = inp.closest('.form-group')?.querySelector('label')?.textContent?.replace('*','').trim();
+    if(label && inp.value) notes += label + ': ' + inp.value + '\n';
+  });
+
+  // Get all textareas
+  const tas = document.querySelectorAll('.content textarea');
+  let hasContent = false;
+  tas.forEach(ta => {
+    if(ta.value.trim()){
+      const label = ta.closest('.form-group')?.querySelector('label')?.textContent?.replace('*','').trim() || 'Notes';
+      notes += '\n' + label.toUpperCase() + ':\n' + ta.value.trim() + '\n';
+      hasContent = true;
+    }
+  });
+
+  // Get checked checklists
+  const checked = [...document.querySelectorAll('.check-item.checked label')].map(l=>l.textContent.trim());
+  if(checked.length){
+    notes += '\nCOMPLETED THIS SESSION:\n';
+    checked.forEach(c => notes += '✓ ' + c + '\n');
+  }
+
+  // Get selected CPT / radio options  
+  const selected = [...document.querySelectorAll('.radio-opt.selected label, .checkbox-opt.selected label')].map(l=>l.textContent.trim());
+  if(selected.length){
+    notes += '\nSELECTED OPTIONS:\n';
+    selected.forEach(s => notes += '• ' + s + '\n');
+  }
+
+  notes += '\n═══════════════════════════════════════\n';
+  notes += 'Submitted via SYNW Therapist Manual\n';
+
+  // Get client initials for subject line
+  const initialsEl = document.querySelector('.content input[placeholder="e.g. J.D."]');
+  const initials = initialsEl?.value || 'Client';
+  const subject = 'SYNW ' + weekLabel + ' — ' + initials + ' — ' + new Date().toLocaleDateString();
+
+  window.location.href = 'mailto:gabellofoundation@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(notes);
+  
+  document.getElementById('submitConfirm').style.display = 'block';
